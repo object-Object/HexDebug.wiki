@@ -26,6 +26,14 @@ A texture renderer hardcoded to use the `hexdebug:builtin/list` icon. Uses the g
 | ------ | ------ | --------------- | ------- |
 | `type` | string | `hexdebug:list` | N/A     |
 
+Example:
+
+```json
+{
+  "type": "hexdebug:list"
+}
+```
+
 ### `hexdebug:pattern`
 
 Renders a pattern iota using Hex Casting's built-in renderer. Uses the slate background type. Expects an iota with a serialized `HexPattern` as its data value, and adds an advanced tooltip with the pattern's angle signature.
@@ -33,6 +41,14 @@ Renders a pattern iota using Hex Casting's built-in renderer. Uses the slate bac
 | Field  | Type   | Description        | Default |
 | ------ | ------ | ------------------ | ------- |
 | `type` | string | `hexdebug:pattern` | N/A     |
+
+Example:
+
+```json
+{
+  "type": "hexdebug:pattern"
+}
+```
 
 ### `hexdebug:texture`
 
@@ -51,6 +67,32 @@ Renders an arbitrary texture from a resource pack. Uses the gold background type
 | `textureWidth`  | int    | Total width of the given file.                                                          | `18`    |
 | `textureHeight` | int    | Total height of the given file.                                                         | `21`    |
 | `useIotaColor`  | bool   | If true, tint the rendered texture using the `color()` method of the iota's type.       | `true`  |
+
+Examples:
+
+```json
+{
+  "type": "hexdebug:texture",
+  "texture": "hexdebug:textures/gui/splicing_table.png",
+  "xOffset": 2,
+  "yOffset": 3,
+  "uOffset": 337,
+  "vOffset": 73,
+  "width": 14,
+  "height": 14,
+  "textureWidth": 512,
+  "textureHeight": 512,
+  "useIotaColor": true
+}
+```
+
+```json
+{
+  "parent": "hexdebug:builtin/base",
+  "uOffset": 337,
+  "vOffset": 73
+}
+```
 
 ## Built-in icons
 

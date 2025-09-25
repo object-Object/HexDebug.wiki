@@ -14,7 +14,7 @@ A splicing table iota renderer consists of three parts: a parser, a provider, an
 
 To register a custom renderer, call the static method `gay.object.hexdebug.api.client.splicing.SplicingTableIotaRenderers#register` in your mod's client initializer with an ID and an iota renderer parser. The ID should have your modid as the namespace, and may have any arbitrary path.
 
-The method `SplicingTableIotaRendererParser#parse` is called for each JSON file that has your parser's ID in its `type` field, or the `type` field of its parent. This method is passed the raw `JsonObject`, and the fully initialized parent object (if any). The parser is responsible for copying any missing values from the parent; HexDebug **will not** do this for you.
+The method `SplicingTableIotaRendererParser#parse` is called for each JSON file that has your parser's ID in its `type` field, or the `type` field of its parent. This method is passed the raw `JsonObject` of the file and the fully initialized parent object (if any). The parser is responsible for copying any missing values from the parent; HexDebug **will not** do this for you.
 
 ## Built-in renderers
 

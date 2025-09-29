@@ -18,6 +18,40 @@ The method `SplicingTableIotaRendererParser#parse` is called for each JSON file 
 
 ## Built-in renderers
 
+### `hexdebug:item`
+
+Renders a scaled-down item stack. Uses the gold background type.
+
+| Field       | Type   | Description                                                                                                                                                    | Default |
+| ----------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `type`      | string | `hexdebug:item`                                                                                                                                                | N/A     |
+| `itemPath`  | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an item ID in the iota's data tag. Required.                                                               | N/A     |
+| `blockPath` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a block ID in the iota's data tag. Only used if the tag referenced by `itemPath` is missing.               | `null`  |
+| `countPath` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a number in the iota's data tag representing the item stack count. The count defaults to 1 if not present. | `null`  |
+| `tagPath`   | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a compound tag in the iota's data tag representing the item stack's NBT tag.                               | `null`  |
+| `xOffset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
+| `yOffset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
+| `scale`     | float  | Scale multiplier to use when rendering the item.                                                                                                               | `0.75`  |
+
+Examples:
+
+```json
+{
+  "type": "hexdebug:item",
+  "itemPath": "item",
+  "blockPath": "block"
+}
+```
+
+```json
+{
+  "type": "hexdebug:item",
+  "itemPath": "moreiotas:stack_id",
+  "countPath": "moreiotas:stack_count",
+  "tagPath": "moreiotas:stack_tag"
+}
+```
+
 ### `hexdebug:list`
 
 A texture renderer hardcoded to use the `hexdebug:builtin/list` icon. Uses the gold background type. Expects an iota with a `ListTag` as its data value, and adds an advanced tooltip with the list's length.

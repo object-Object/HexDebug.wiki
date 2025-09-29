@@ -10,7 +10,7 @@ All other fields in the file depend on the specific iota renderer being used.
 
 ## Registering a custom renderer
 
-A splicing table iota renderer consists of three parts: a parser, a provider, and a renderer. The parser (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRendererParser`) is used to parse iota definition files with a `type` field matching that parser's ID, outputting a provider; the provider (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRendererProvider`) is used to create renderers/tooltips and choose the background type when the splicing table needs to change which iotas are visible; and the renderer (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRenderer`) is called each frame to render the iota that it was created for.
+A splicing table iota renderer consists of three parts: a parser, a provider, and a renderer. The parser (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRendererParser`) is used to parse iota definition files with a `type` field matching that parser's ID, outputting a provider; the provider (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRendererProvider`) is used to create renderers; and the renderer (`gay.object.hexdebug.api.client.splicing.SplicingTableIotaRenderer`) is called when the renderer first becomes visible to create a tooltip, and each frame to get the background type and render the iota that it was created for.
 
 To register a custom renderer, call the static method `gay.object.hexdebug.api.client.splicing.SplicingTableIotaRenderers#register` in your mod's client initializer with an ID and an iota renderer parser. The ID should have your modid as the namespace, and may have any arbitrary path.
 

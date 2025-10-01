@@ -2,9 +2,7 @@ This page documents all [tags](https://minecraft.wiki/w/Tag_(Java_Edition)) adde
 
 ## Items
 
-- `hexdebug:focus_holder/blacklist`
-
+- `hexdebug:focus_holder/blacklist` \
   Items which cannot be inserted into the Focal Frame.
-- `hexdebug:splicing_table/media_blacklist`
-
+- `hexdebug:splicing_table/media_blacklist` \
   Items which cannot be used as a media source for the Splicing Table.

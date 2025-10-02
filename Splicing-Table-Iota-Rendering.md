@@ -18,19 +18,56 @@ The method `SplicingTableIotaRendererParser#parse` is called for each JSON file 
 
 ## Built-in renderers
 
+### `hexdebug:conditional/if_path_exists`
+
+Chooses between two renderers depending if a given [NBT path](https://minecraft.wiki/w/NBT_path) exists in the iota's data tag.
+
+| Field | Type | Description | Default |
+| --- | --- | --- | --- |
+| `type` | string | `hexdebug:conditional/if_path_exists` |  |
+| `path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a value in the iota's data tag. |  |
+| `if` | string/object | The ID of the renderer file, or a renderer definition, to use if the path exists. |  |
+| `else` | string/object | The ID of the renderer file, or a renderer definition, to use if the path does not exist. |  |
+| `allow_in_sub_iota` | boolean | If false, always use the `else` renderer when used inside of a renderer like `hexdebug:sub_iota`. This is false by default to prevent deeply nested iotas from rendering weirdly. | `false` |
+
+Example:
+
+```json
+{
+  "type": "hexdebug:conditional/if_path_exists",
+  "path": "[0]",
+  "if": {
+    "type": "hexdebug:layers",
+    "layers": [
+      {
+        "renderer": "hexdebug:builtin/wide/list"
+      },
+      {
+        "renderer": {
+          "type": "hexdebug:sub_iota",
+          "path": "[0]"
+        },
+        "scale": 0.75
+      }
+    ]
+  },
+  "else": "hexdebug:builtin/list"
+}
+```
+
 ### `hexdebug:item`
 
 Renders a scaled-down item stack. Uses the gold background type.
 
 | Field       | Type   | Description                                                                                                                                                    | Default |
 | ----------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `type`      | string | `hexdebug:item`                                                                                                                                                | N/A     |
-| `itemPath`  | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an item ID in the iota's data tag. Required.                                                               | N/A     |
-| `blockPath` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a block ID in the iota's data tag. Only used if the tag referenced by `itemPath` is missing.               | `null`  |
-| `countPath` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a number in the iota's data tag representing the item stack count. The count defaults to 1 if not present. | `null`  |
-| `tagPath`   | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a compound tag in the iota's data tag representing the item stack's NBT tag.                               | `null`  |
-| `xOffset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
-| `yOffset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
+| `type`      | string | `hexdebug:item`                                                                                                                                                |     |
+| `item_path`  | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an item ID in the iota's data tag.                                                               |     |
+| `block_path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a block ID in the iota's data tag. Only used if the tag referenced by `itemPath` is missing.               | `null`  |
+| `count_path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a number in the iota's data tag representing the item stack count. The count defaults to 1 if not present. | `null`  |
+| `tag_path`   | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a compound tag in the iota's data tag representing the item stack's NBT tag.                               | `null`  |
+| `x_offset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
+| `y_offset`   | float  | Horizontal distance to offset the item by when rendering over the button background.                                                                           | `0`     |
 | `scale`     | float  | Scale multiplier to use when rendering the item.                                                                                                               | `0.75`  |
 
 Examples:
@@ -38,33 +75,76 @@ Examples:
 ```json
 {
   "type": "hexdebug:item",
-  "itemPath": "item",
-  "blockPath": "block"
+  "item_path": "item",
+  "block_path": "block"
 }
 ```
 
 ```json
 {
   "type": "hexdebug:item",
-  "itemPath": "moreiotas:stack_id",
-  "countPath": "moreiotas:stack_count",
-  "tagPath": "moreiotas:stack_tag"
+  "item_path": "moreiotas:stack_id",
+  "count_path": "moreiotas:stack_count",
+  "tag_path": "moreiotas:stack_tag"
 }
 ```
 
-### `hexdebug:list`
+### `hexdebug:layers`
 
-A texture renderer hardcoded to use the `hexdebug:builtin/list` icon. Uses the gold background type. Expects an iota with a `ListTag` as its data value, and adds an advanced tooltip with the list's length.
+Renders multiple renderers in the same position. Allows scaling down each layer individually. Uses the background type of the first layer. Uses the tooltip of the last layer that has `use_tooltip = true`.
 
 | Field  | Type   | Description     | Default |
 | ------ | ------ | --------------- | ------- |
-| `type` | string | `hexdebug:list` | N/A     |
+| `type` | string | `hexdebug:layers` |     |
+| `layers` | list | A list of `RendererLayer` objects. | |
+
+RendererLayer:
+
+| Field  | Type   | Description     | Default |
+| ------ | ------ | --------------- | ------- |
+| `renderer` | string/object | The ID of a renderer file, or a renderer definition. | |
+| `scale` | float | Scale multiplier to use when rendering this layer. | `1.0` |
+| `use_tooltip` | boolean | If true and all subsequent layers are false, use this layer's tooltip for the iota. | `true` |
 
 Example:
 
 ```json
 {
-  "type": "hexdebug:list"
+  "type": "hexdebug:layers",
+  "layers": [
+    {
+      "renderer": {
+        "parent": "hexdebug:builtin/wide/type",
+        "use_iota_color": false
+      }
+    },
+    {
+      "renderer": {
+        "type": "hexdebug:item",
+        "item_path": "item",
+        "block_path": "block"
+      },
+      "scale": 0.75
+    }
+  ]
+}
+```
+
+### `hexdebug:list`
+
+Expects an iota with a `ListTag` as its data value, and adds an advanced tooltip with the list's length. Uses the provided renderer for all other rendering purposes.
+
+| Field  | Type   | Description     | Default |
+| ------ | ------ | --------------- | ------- |
+| `type` | string | `hexdebug:list` |     |
+| `renderer` | string/object | The ID of a renderer file, or a renderer definition. | |
+
+Example:
+
+```json
+{
+  "type": "hexdebug:list",
+  "renderer": "hexdebug:builtin/list"
 }
 ```
 
@@ -74,7 +154,7 @@ Renders a pattern iota using Hex Casting's built-in renderer. Uses the slate bac
 
 | Field  | Type   | Description        | Default |
 | ------ | ------ | ------------------ | ------- |
-| `type` | string | `hexdebug:pattern` | N/A     |
+| `type` | string | `hexdebug:pattern` |     |
 
 Example:
 
@@ -84,23 +164,39 @@ Example:
 }
 ```
 
+### `hexdebug:sub_iota`
+
+Renders an iota stored inside of this iota's data tag.
+
+| Field | Type | Description | Default |
+| --- | --- | --- | --- |
+| `type` | string | `hexdebug:sub_iota` |  |
+| `path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an iota in the iota's data tag. |  |
+
+```json
+{
+  "type": "hexdebug:sub_iota",
+  "path": "[0]"
+}
+```
+
 ### `hexdebug:texture`
 
 Renders an arbitrary texture from a resource pack. Uses the gold background type.
 
 | Field           | Type   | Description                                                                             | Default |
 | --------------- | ------ | --------------------------------------------------------------------------------------- | ------- |
-| `type`          | string | `hexdebug:texture`                                                                      | N/A     |
-| `texture`       | string | Path to the texture file to use. Example: `hexdebug:textures/gui/splicing_table.png`    | N/A     |
-| `xOffset`       | int    | Horizontal distance to offset the texture by when rendering over the button background. | `0`     |
-| `yOffset`       | int    | Vertical distance to offset the texture by when rendering over the button background.   | `0`     |
-| `uOffset`       | int    | Horizontal position of the texture in the given file.                                   | `0`     |
-| `vOffset`       | int    | Vertical position of the texture in the given file.                                     | `0`     |
+| `type`          | string | `hexdebug:texture`                                                                      |      |
+| `texture`       | string | Path to the texture file to use. Example: `hexdebug:textures/gui/splicing_table.png`    |      |
+| `x_offset`       | int    | Horizontal distance to offset the texture by when rendering over the button background. | `0`     |
+| `y_offset`       | int    | Vertical distance to offset the texture by when rendering over the button background.   | `0`     |
+| `u_offset`       | int    | Horizontal position of the texture in the given file.                                   | `0`     |
+| `v_offset`       | int    | Vertical position of the texture in the given file.                                     | `0`     |
 | `width`         | int    | Width of the texture to render.                                                         | `18`    |
 | `height`        | int    | Height of the texture to render.                                                        | `21`    |
-| `textureWidth`  | int    | Total width of the given file.                                                          | `18`    |
-| `textureHeight` | int    | Total height of the given file.                                                         | `21`    |
-| `useIotaColor`  | bool   | If true, tint the rendered texture using the `color()` method of the iota's type.       | `true`  |
+| `texture_width`  | int    | Total width of the given file.                                                          | `18`    |
+| `texture_height` | int    | Total height of the given file.                                                         | `21`    |
+| `use_iota_color`  | boolean   | If true, tint the rendered texture using the `color()` method of the iota's type.       | `true`  |
 
 Examples:
 
@@ -108,23 +204,23 @@ Examples:
 {
   "type": "hexdebug:texture",
   "texture": "hexdebug:textures/gui/splicing_table.png",
-  "xOffset": 2,
-  "yOffset": 3,
-  "uOffset": 337,
-  "vOffset": 73,
+  "x_offset": 2,
+  "y_offset": 3,
+  "u_offset": 337,
+  "v_offset": 73,
   "width": 14,
   "height": 14,
-  "textureWidth": 512,
-  "textureHeight": 512,
-  "useIotaColor": true
+  "texture_width": 512,
+  "texture_height": 512,
+  "use_iota_color": true
 }
 ```
 
 ```json
 {
   "parent": "hexdebug:builtin/base",
-  "uOffset": 337,
-  "vOffset": 73
+  "u_offset": 337,
+  "v_offset": 73
 }
 ```
 
@@ -160,3 +256,5 @@ The full list of built-in icons is as follows:
 - `hexdebug:builtin/string`
 - `hexdebug:builtin/type`
 - `hexdebug:builtin/vec3`
+- `hexdebug:builtin/wide/list`
+- `hexdebug:builtin/wide/type`

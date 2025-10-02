@@ -24,7 +24,6 @@ Chooses between two renderers depending if a given [NBT path](https://minecraft.
 
 | Field | Type | Description | Default |
 | --- | --- | --- | --- |
-| `type` | string | `hexdebug:conditional/if_path_exists` |  |
 | `path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a value in the iota's data tag. |  |
 | `if` | string/object | The ID of the renderer file, or a renderer definition, to use if the path exists. |  |
 | `else` | string/object | The ID of the renderer file, or a renderer definition, to use if the path does not exist. |  |
@@ -61,7 +60,6 @@ Renders a scaled-down item stack. Uses the gold background type.
 
 | Field       | Type   | Description                                                                                                                                                    | Default |
 | ----------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `type`      | string | `hexdebug:item`                                                                                                                                                |     |
 | `item_path`  | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an item ID in the iota's data tag.                                                               |     |
 | `block_path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a block ID in the iota's data tag. Only used if the tag referenced by `itemPath` is missing.               | `null`  |
 | `count_path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to a number in the iota's data tag representing the item stack count. The count defaults to 1 if not present. | `null`  |
@@ -95,7 +93,6 @@ Renders multiple renderers in the same position. Allows scaling down each layer 
 
 | Field  | Type   | Description     | Default |
 | ------ | ------ | --------------- | ------- |
-| `type` | string | `hexdebug:layers` |     |
 | `layers` | list | A list of `RendererLayer` objects. | |
 
 RendererLayer:
@@ -136,7 +133,6 @@ Expects an iota with a `ListTag` as its data value, and adds an advanced tooltip
 
 | Field  | Type   | Description     | Default |
 | ------ | ------ | --------------- | ------- |
-| `type` | string | `hexdebug:list` |     |
 | `renderer` | string/object | The ID of a renderer file, or a renderer definition. | |
 
 Example:
@@ -152,10 +148,6 @@ Example:
 
 Renders a pattern iota using Hex Casting's built-in renderer. Uses the slate background type. Expects an iota with a serialized `HexPattern` as its data value, and adds an advanced tooltip with the pattern's angle signature.
 
-| Field  | Type   | Description        | Default |
-| ------ | ------ | ------------------ | ------- |
-| `type` | string | `hexdebug:pattern` |     |
-
 Example:
 
 ```json
@@ -170,7 +162,6 @@ Renders an iota stored inside of this iota's data tag.
 
 | Field | Type | Description | Default |
 | --- | --- | --- | --- |
-| `type` | string | `hexdebug:sub_iota` |  |
 | `path` | string | An [NBT path](https://minecraft.wiki/w/NBT_path) to an iota in the iota's data tag. |  |
 
 ```json
@@ -186,7 +177,6 @@ Renders an arbitrary texture from a resource pack. Uses the gold background type
 
 | Field           | Type   | Description                                                                             | Default |
 | --------------- | ------ | --------------------------------------------------------------------------------------- | ------- |
-| `type`          | string | `hexdebug:texture`                                                                      |      |
 | `texture`       | string | Path to the texture file to use. Example: `hexdebug:textures/gui/splicing_table.png`    |      |
 | `x_offset`       | int    | Horizontal distance to offset the texture by when rendering over the button background. | `0`     |
 | `y_offset`       | int    | Vertical distance to offset the texture by when rendering over the button background.   | `0`     |

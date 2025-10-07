@@ -13,7 +13,7 @@
    <summary><i>Example</i></summary>
    <img src="https://github.com/user-attachments/assets/fe19dae5-8c99-4946-9fd3-ec89c6fdbbf2">
    </details>
-5. Within the folder you opened, create a folder called `.vscode`, then create a file within that folder called `launch.json`. Paste the following text into that file:
+5. Within the folder you opened (**not** in a subfolder), create a folder called `.vscode`, then create a file within that folder called `launch.json`. Paste the following text into that file:
    ```json
    {
        "configurations": [
